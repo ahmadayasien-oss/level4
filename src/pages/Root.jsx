@@ -1,38 +1,25 @@
-import React from 'react';
-import { Outlet } from 'react-router-dom';
-import AppBar from '@mui/material/AppBar';
-import Box from '@mui/material/Box';
-import Toolbar from '@mui/material/Toolbar';
-import Typography from '@mui/material/Typography';
-import Button from '@mui/material/Button';
-import IconButton from '@mui/material/IconButton';
-import MenuIcon from '@mui/icons-material/Menu';
+import { Typography } from "@mui/material";
+import React from "react";
+import { Outlet } from "react-router-dom";
+
 const Root = () => {
-    return (
-        <div>
-            {/* <header>hiii</header> */}
-             <Box sx={{ flexGrow: 1 }}>
-      <AppBar position="static">
-        <Toolbar>
-          <IconButton
-            size="large"
-            edge="start"
-            color="inherit"
-            aria-label="menu"
-            sx={{ mr: 2 }}
-          >
-            <MenuIcon />
-          </IconButton>
-          <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
-            News
-          </Typography>
-          <Button color="inherit">Login</Button>
-        </Toolbar>
-      </AppBar>
-    </Box>
-            <Outlet/>
-        </div>
-    );
-}
+  return (
+    <div>
+      <Typography
+        border="4px solid red  "
+        // sx={{ marginTop: "40px" }}
+        // sx = {{mt:"40px"}}
+        // mt="40px"
+        // 1 = 8px
+        mt={5} // =40px 
+        className="title"
+        variant="h4"
+      >
+        Hi
+      </Typography>
+      <Outlet />
+    </div>
+  );
+};
 
 export default Root;
