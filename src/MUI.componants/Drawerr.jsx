@@ -6,7 +6,9 @@ import CreateIcon from '@mui/icons-material/Create';
 import Person3Icon from '@mui/icons-material/Person3';
 import DisplaySettingsIcon from '@mui/icons-material/DisplaySettings';
 import LogoutIcon from '@mui/icons-material/Logout';
+import {  useNavigate } from 'react-router-dom';
 export default function Drawerr ({drawerWidth}) {
+  let navigate = useNavigate();
     return (
          <Drawer
 
@@ -23,17 +25,24 @@ export default function Drawerr ({drawerWidth}) {
       >
         <Toolbar />
         <Divider />
-        <List>
-           <ListItem disablePadding>
-            <ListItemButton>
+       
+         <ListItem disablePadding>
+            <ListItemButton  onClick={() => {
+              navigate("/")
+            }}>
               <ListItemIcon>
                 <HomeIcon />
               </ListItemIcon>
               <ListItemText primary="Home" />
             </ListItemButton>
           </ListItem>
+        
+        <List>
+          
            <ListItem disablePadding>
-            <ListItemButton>
+            <ListItemButton onClick={() => {
+              navigate("/create")
+            }}>
               <ListItemIcon>
                 <CreateIcon />
               </ListItemIcon>

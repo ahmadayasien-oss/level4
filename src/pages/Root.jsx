@@ -19,7 +19,12 @@ export default function Root () {
       <Appbar drawerWidth={drawerWidth}/>
     <Drawerr drawerWidth={drawerWidth}/>
       {/* </Box> */}
+      <Box sx={{ml:`${drawerWidth}px`,
+    display:"flex",
+    justifyContent:"center"}} 
+    >
       <Outlet />
+      </Box>
     </div>
   );
 };
