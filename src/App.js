@@ -9,6 +9,8 @@ import {
 import Root from "./pages/Root";
 import Home from "./pages/home/Home.jsx";
 import Create from "./pages/create/Create.jsx";
+import { createTheme, CssBaseline, ThemeProvider } from "@mui/material";
+import { red ,teal } from '@mui/material/colors';
 
 
 const router = createBrowserRouter(
@@ -20,8 +22,24 @@ const router = createBrowserRouter(
   )
 );
 
+const darkTheme = createTheme({
+  palette: {
+    mode: 'dark',
+   // @ts-ignore
+   ahmad :{
+    main:'#ee3521'
+   }
+  },
+});
+
 function App() {
-  return <RouterProvider router={router} />;
+return (<ThemeProvider theme={darkTheme}>
+        <CssBaseline />
+
+<RouterProvider router={router} />
+</ThemeProvider>
+
+)
 }
 
 export default App;
