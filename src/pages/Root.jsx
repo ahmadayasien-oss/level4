@@ -16,7 +16,13 @@ import Drawerr from "MUI.componants/Drawerr";
 const drawerWidth = 240;
 
 export default function Root () {
-   const [myMode, setmyMode] = useState("light");
+   const [myMode, setmyMode] = useState(
+    localStorage.getItem("currentMode") === null
+? "light"
+: localStorage.getItem("currentMode") === "light"
+? "light"
+: "dark"
+);
     const darkTheme = createTheme({
       palette: {
         // @ts-ignore
