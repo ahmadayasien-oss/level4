@@ -1,4 +1,4 @@
-import { Divider, Drawer , List, ListItem, ListItemButton, ListItemIcon, ListItemText, Toolbar } from '@mui/material';
+import { Button, Divider, Drawer , List, ListItem, ListItemButton, ListItemIcon, ListItemText, Toolbar, useTheme } from '@mui/material';
 import React from 'react';
 import InboxIcon from '@mui/icons-material/Inbox';
 import HomeIcon from '@mui/icons-material/Home';
@@ -7,8 +7,9 @@ import Person3Icon from '@mui/icons-material/Person3';
 import DisplaySettingsIcon from '@mui/icons-material/DisplaySettings';
 import LogoutIcon from '@mui/icons-material/Logout';
 import {  useNavigate } from 'react-router-dom';
-export default function Drawerr ({drawerWidth}) {
+export default function Drawerr ({drawerWidth , setmyMode}) {
   let navigate = useNavigate();
+  const theme = useTheme();
     return (
          <Drawer
 
@@ -23,7 +24,11 @@ export default function Drawerr ({drawerWidth}) {
         variant="permanent"
         anchor="left"
       >
-        <Toolbar />
+        <Button  onClick={() => {
+          setmyMode(theme.palette.mode === "light"?"dark":"light")
+        }}
+         variant='contained' color='warning'>dark</Button>
+        {/* <Toolbar /> */}
         <Divider />
        
          <ListItem disablePadding>

@@ -3,6 +3,9 @@ import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import Toolbar from "@mui/material/Toolbar";
 import { Typography, Link, Avatar, Drawer, Divider } from "@mui/material";
+import { createTheme, CssBaseline, ThemeProvider } from "@mui/material";
+import React, { useState } from "react";
+
 import { Outlet } from "react-router-dom";
 import Appbar from "MUI.componants/Appbar";
 import Drawerr from "MUI.componants/Drawerr";
@@ -13,11 +16,26 @@ import Drawerr from "MUI.componants/Drawerr";
 const drawerWidth = 240;
 
 export default function Root () {
+   const [myMode, setmyMode] = useState("light");
+    const darkTheme = createTheme({
+      palette: {
+        // @ts-ignore
+        mode: myMode,
+        // @ts-ignore
+        ahmad: {
+          main: "#ee3521",
+        },
+      },
+    });
+  
   return (
+     <ThemeProvider theme={darkTheme}>
+            <CssBaseline />
+      
     <div>
       {/* <Box sx={{ flexGrow: 1 }}> */}
       <Appbar drawerWidth={drawerWidth}/>
-    <Drawerr drawerWidth={drawerWidth}/>
+    <Drawerr drawerWidth={drawerWidth} setmyMode={setmyMode}/>
       {/* </Box> */}
       <Box component="main"
        sx={{ml:`${drawerWidth}px`,
@@ -29,6 +47,7 @@ export default function Root () {
       <Outlet />
       </Box>
     </div>
+    </ThemeProvider>
   );
 };
 
