@@ -1,6 +1,7 @@
 import { AppBar, Avatar, Link, Toolbar, Typography } from '@mui/material';
 import React from 'react';
 
+// @ts-ignore
 const Appbar = ({drawerWidth}) => {
     return (
        <AppBar

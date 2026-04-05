@@ -20,12 +20,11 @@ import DisplaySettingsIcon from "@mui/icons-material/DisplaySettings";
 import LogoutIcon from "@mui/icons-material/Logout";
 import Brightness6Icon from "@mui/icons-material/Brightness6";
 import BedtimeIcon from "@mui/icons-material/Bedtime";
-import { useNavigate } from "react-router-dom";
-
-
+import { useLocation, useNavigate } from "react-router-dom";
 
 // @ts-ignore
 export default function Drawerr({ drawerWidth, setmyMode }) {
+  const currentLocation = useLocation();
   let navigate = useNavigate();
   const theme = useTheme();
 
@@ -51,7 +50,7 @@ export default function Drawerr({ drawerWidth, setmyMode }) {
             onClick={() => {
               localStorage.setItem(
                 "currentMode",
-                theme.palette.mode === "light" ? "dark" : "light"
+                theme.palette.mode === "light" ? "dark" : "light",
               );
               setmyMode(theme.palette.mode === "light" ? "dark" : "light");
             }}
@@ -67,7 +66,11 @@ export default function Drawerr({ drawerWidth, setmyMode }) {
 
         <Divider />
 
-        <ListItem disablePadding>
+        <ListItem sx={{bgcolor: 
+// @ts-ignore
+        currentLocation.pathname === "/" ? theme.palette.
+// @ts-ignore
+        favColor.main:null}} disablePadding>
           <ListItemButton onClick={() => navigate("/")}>
             <ListItemIcon>
               <HomeIcon />
@@ -76,7 +79,12 @@ export default function Drawerr({ drawerWidth, setmyMode }) {
           </ListItemButton>
         </ListItem>
 
-        <ListItem disablePadding>
+        <ListItem  sx={{bgcolor: 
+// @ts-ignore
+        currentLocation.pathname === "/create" ? theme.palette.
+
+        // @ts-ignore
+        favColor.main:null}} disablePadding>
           <ListItemButton onClick={() => navigate("/create")}>
             <ListItemIcon>
               <CreateIcon />

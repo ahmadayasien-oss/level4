@@ -9,7 +9,7 @@ import React, { useState } from "react";
 import { Outlet } from "react-router-dom";
 import Appbar from "MUI.componants/Appbar";
 import Drawerr from "MUI.componants/Drawerr";
-import { teal , cyan ,deepPurple} from "@mui/material/colors";
+import { teal  ,grey} from "@mui/material/colors";
 // import Button from "@mui/material/Button";
 // import IconButton from "@mui/material/IconButton";
 // import MenuIcon from "@mui/icons-material/Menu";
@@ -33,7 +33,7 @@ export default function Root () {
               main: "#647488",
             },
             favColor:{
-             main:deepPurple[700]
+             main:grey[300]
             },
           }
         : {
@@ -42,7 +42,7 @@ export default function Root () {
               main: teal[500],
             },
              favColor:{
-             main:cyan[700]
+             main:grey[600]
             },
           }),
     },

@@ -1,4 +1,5 @@
 import { Box, Button, InputAdornment, styled, TextField } from "@mui/material";
+// @ts-ignore
 import "./create.css";
 import { purple } from "@mui/material/colors";
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
@@ -6,10 +7,10 @@ import { Scale } from "@mui/icons-material";
 const ColorButton = styled(Button)(({ theme }) => ({
   color: theme.palette.getContrastText(purple[500]),
   // @ts-ignore
-  backgroundColor: theme.palette.ahmad.main,
+  backgroundColor: theme.palette.malak.main,
   '&:hover': {
     // @ts-ignore
-    backgroundColor: theme.palette.ahmad.main,
+    backgroundColor: theme.palette.malak.main,
     scale: "0.9"
   },
 }));
