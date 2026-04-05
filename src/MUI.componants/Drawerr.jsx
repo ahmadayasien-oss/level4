@@ -24,6 +24,7 @@ import { useNavigate } from "react-router-dom";
 
 
 
+// @ts-ignore
 export default function Drawerr({ drawerWidth, setmyMode }) {
   let navigate = useNavigate();
   const theme = useTheme();

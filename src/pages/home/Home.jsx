@@ -1,9 +1,9 @@
 import React from 'react';
 import './home.css'
-import { Box, IconButton, Paper, Typography } from '@mui/material';
+import { Box, IconButton, Paper, Typography, useTheme } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 const Home = () => {
- 
+ const themee = useTheme();
 
     return (
        <Box>
@@ -24,7 +24,9 @@ const Home = () => {
              </IconButton>
 
         </Paper>
-        
+        <Typography color={themee.palette.
+// @ts-ignore
+        favColor.main} mt={15}>hani</Typography>
   
        </Box>
     );
