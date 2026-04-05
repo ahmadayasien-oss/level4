@@ -5,6 +5,9 @@ import { purple } from "@mui/material/colors";
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import { Scale } from "@mui/icons-material";
 const ColorButton = styled(Button)(({ theme }) => ({
+  [theme.breakpoints.down('md')]: {
+      backgroundColor: theme.palette.secondary.main,
+    },
   color: theme.palette.getContrastText(purple[500]),
   // @ts-ignore
   backgroundColor: theme.palette.malak.main,
